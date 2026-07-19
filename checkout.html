@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — NovaStore</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-wrap"><div class="loader-ring"></div><div class="loader-logo">NOVA<span style="color:#8B5CF6">STORE</span></div></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">NOVA<span>STORE</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="products.html?category=Audio">Categories</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark/light mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="cart.html" class="icon-btn" style="position:relative;" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-badge" style="display:none;">0</span>
+      </a>
+      <a href="login.html" class="icon-btn auth-nav-link" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html">Cart</a>
+  <a href="login.html">Login</a>
+</div>
+
+<header class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="cart.html">Cart</a><i class="fa-solid fa-chevron-right"></i>Checkout</div>
+    <h1>Checkout</h1>
+  </div>
+</header>
+
+<section style="padding-top:10px;">
+  <div class="container">
+
+    <div class="checkout-steps">
+      <div class="checkout-step active"><span class="num">1</span><span class="label">Shipping</span></div>
+      <div class="checkout-step active"><span class="num">2</span><span class="label">Payment</span></div>
+      <div class="checkout-step active"><span class="num">3</span><span class="label">Review</span></div>
+    </div>
+
+    <form id="checkout-form" novalidate>
+      <div class="checkout-layout">
+        <div>
+          <!-- Shipping -->
+          <div class="checkout-card">
+            <h3><i class="fa-solid fa-truck"></i> Shipping Information</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ship-fname">First Name</label>
+                <div class="input-wrap"><input type="text" id="ship-fname" required></div>
+                <span class="field-error">This field is required</span>
+              </div>
+              <div class="form-group">
+                <label for="ship-lname">Last Name</label>
+                <div class="input-wrap"><input type="text" id="ship-lname" required></div>
+                <span class="field-error">This field is required</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ship-email">Email Address</label>
+              <div class="input-wrap"><input type="email" id="ship-email" required></div>
+              <span class="field-error">Please enter a valid email address</span>
+            </div>
+            <div class="form-group">
+              <label for="ship-address">Street Address</label>
+              <div class="input-wrap"><input type="text" id="ship-address" placeholder="123 Innovation Ave" required></div>
+              <span class="field-error">This field is required</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ship-city">City</label>
+                <div class="input-wrap"><input type="text" id="ship-city" required></div>
+                <span class="field-error">This field is required</span>
+              </div>
+              <div class="form-group">
+                <label for="ship-zip">ZIP / Postal Code</label>
+                <div class="input-wrap"><input type="text" id="ship-zip" required></div>
+                <span class="field-error">This field is required</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ship-country">Country</label>
+              <div class="select-wrap" style="width:100%;">
+                <select id="ship-country" style="width:100%; padding:13px 16px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text);">
+                  <option>United States</option>
+                  <option>Canada</option>
+                  <option>United Kingdom</option>
+                  <option>India</option>
+                  <option>Australia</option>
+                  <option>Germany</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="checkout-card">
+            <h3><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-methods">
+              <label class="payment-option selected" data-method="card">
+                <input type="radio" name="payment" value="card" checked>
+                <i class="fa-solid fa-credit-card"></i>
+                <div><strong>Credit / Debit Card</strong><div style="font-size:0.8rem; color:var(--text-dim);">Visa, Mastercard, Amex</div></div>
+              </label>
+              <label class="payment-option" data-method="paypal">
+                <input type="radio" name="payment" value="paypal">
+                <i class="fa-brands fa-paypal"></i>
+                <div><strong>PayPal</strong><div style="font-size:0.8rem; color:var(--text-dim);">Pay via your PayPal account</div></div>
+              </label>
+              <label class="payment-option" data-method="applepay">
+                <input type="radio" name="payment" value="applepay">
+                <i class="fa-brands fa-apple-pay"></i>
+                <div><strong>Apple Pay</strong><div style="font-size:0.8rem; color:var(--text-dim);">Fast, secure checkout</div></div>
+              </label>
+              <label class="payment-option" data-method="cod">
+                <input type="radio" name="payment" value="cod">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <div><strong>Cash on Delivery</strong><div style="font-size:0.8rem; color:var(--text-dim);">Pay when your order arrives</div></div>
+              </label>
+            </div>
+
+            <div class="card-detail-fields show" id="card-detail-fields">
+              <div class="form-group" style="margin-top:16px;">
+                <label for="card-number">Card Number</label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-credit-card field-icon"></i>
+                  <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <span class="field-error">This field is required</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date</label>
+                  <div class="input-wrap"><input type="text" id="card-expiry" placeholder="MM / YY" required></div>
+                  <span class="field-error">This field is required</span>
+                </div>
+                <div class="form-group">
+                  <label for="card-cvc">CVC</label>
+                  <div class="input-wrap"><input type="text" id="card-cvc" placeholder="123" required></div>
+                  <span class="field-error">This field is required</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div id="checkout-mini-cart" style="margin-bottom:20px;"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">Free</span></div>
+          <div class="summary-row total"><span>Total</span><span id="checkout-total">$0</span></div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px;"><i class="fa-solid fa-lock"></i> Place Order</button>
+          <div style="display:flex; align-items:center; gap:8px; justify-content:center; margin-top:16px; color:var(--text-dim); font-size:0.8rem;">
+            <i class="fa-solid fa-shield-halved"></i> Your payment info is encrypted &amp; secure
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-box">
+    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for shopping with NovaStore. A confirmation email is on its way to you.</p>
+    <div class="order-id-box">Order ID: <span id="order-id-display"></span></div>
+    <button class="btn btn-primary btn-block" id="close-success-modal">Continue Shopping</button>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

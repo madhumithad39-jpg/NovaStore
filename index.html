@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaStore — Premium Electronics, Redefined</title>
+<meta name="description" content="NovaStore is a premium electronics store offering headphones, laptops, smartphones, wearables and more — engineered for people who expect more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-wrap">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">NOVA<span style="color:#8B5CF6">STORE</span></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">NOVA<span>STORE</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="products.html?category=Audio">Categories</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark/light mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="wishlist.html" class="icon-btn" style="position:relative;" aria-label="Wishlist">
+        <i class="fa-solid fa-heart"></i>
+        <span class="badge-count wishlist-badge" style="display:none;">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" style="position:relative;" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge-count cart-badge" style="display:none;">0</span>
+      </a>
+      <a href="login.html" class="icon-btn auth-nav-link" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="products.html?category=Audio">Categories</a>
+  <a href="wishlist.html">Wishlist</a>
+  <a href="cart.html">Cart</a>
+  <a href="login.html">Login</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="hero-badge"><i class="fa-solid fa-bolt"></i> New Season Drop — Up to 40% Off</span>
+      <h1>Technology that <span class="grad">feels effortless.</span><br><span id="hero-typing"></span><span class="type-cursor"></span></h1>
+      <p class="lead">NovaStore curates premium headphones, laptops, wearables and more — engineered for people who expect more from their devices.</p>
+      <div class="hero-ctas">
+        <a href="products.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#featured-categories" class="btn btn-outline">Explore</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>120k+</h3><span>Happy Customers</span></div>
+        <div class="stat"><h3>4.9/5</h3><span>Average Rating</span></div>
+        <div class="stat"><h3>24/7</h3><span>Customer Support</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow-orb"></div>
+      <img class="product-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Aether Pro Wireless Headphones">
+      <div class="floating-chip chip-1"><i class="fa-solid fa-circle-check"></i> Free 2-Day Shipping</div>
+      <div class="floating-chip chip-2"><i class="fa-solid fa-shield-halved"></i> 2-Year Warranty</div>
+      <div class="floating-chip chip-3"><i class="fa-solid fa-star"></i> 4.9 Rated</div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Categories -->
+<section id="featured-categories">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Browse</span>
+      <h2>Shop by Category</h2>
+      <p>From everyday essentials to pro-grade gear — find exactly what you need.</p>
+    </div>
+    <div class="categories-grid" id="category-grid"></div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Handpicked</span>
+      <h2>Featured Products</h2>
+      <p>Our best-selling, top-rated devices — loved by thousands of customers.</p>
+    </div>
+    <div class="products-grid" id="featured-products-grid"></div>
+    <div class="text-center mt-40 reveal">
+      <a href="products.html" class="btn btn-outline">View All Products <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Special Offer Banner -->
+<section>
+  <div class="container">
+    <div class="offer-banner reveal">
+      <div class="offer-content">
+        <span class="hero-badge" style="margin-bottom:16px;"><i class="fa-solid fa-tag"></i> Limited Time</span>
+        <h2>Flash Sale — Up to 30% off Audio &amp; Wearables</h2>
+        <p>Grab premium headphones, earbuds and smartwatches before the timer runs out. Stock is limited.</p>
+        <a href="products.html?category=Audio" class="btn btn-primary">Shop the Sale <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="box"><span id="cd-hours">00</span><small>Hours</small></div>
+        <div class="box"><span id="cd-mins">00</span><small>Mins</small></div>
+        <div class="box"><span id="cd-secs">00</span><small>Secs</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Rated -->
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Top Rated</span>
+      <h2>Loved by Our Customers</h2>
+      <p>Real products, real reviews, real satisfaction.</p>
+    </div>
+    <div class="products-grid" id="top-rated-grid"></div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section>
+  <div class="container">
+    <div class="newsletter reveal">
+      <h2>Get 10% Off Your First Order</h2>
+      <p>Join our newsletter for exclusive drops, early access, and members-only pricing.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">NOVA<span>STORE</span></a>
+        <p>Premium electronics engineered for people who expect more. Curated devices, honest pricing, real support.</p>
+        <div class="social-links">
+          <a href="https://github.com/madhumithad39-jpg" target="_blank" class="icon-btn" aria-label="GitHub">
+    <i class="fa-brands fa-github"></i>
+</a>
+
+<a href="https://www.instagram.com/__madhu.__84/" target="_blank" class="icon-btn" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/madhumithad-jp/" target="_blank" class="icon-btn" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+</a>
+
+<a href="mailto:madhumithad39@gmail.com" class="icon-btn" aria-label="Email">
+    <i class="fa-solid fa-envelope"></i>
+</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html?category=Audio">Audio</a></li>
+          <li><a href="products.html?category=Laptops">Laptops</a></li>
+          <li><a href="products.html?category=Smartphones">Smartphones</a></li>
+          <li><a href="products.html?category=Wearables">Wearables</a></li>
+        </ul>
+      </div>
+      <div class="footer-col links2">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Pallipalayam, Tamil Nadu, India</li>
+<li><i class="fa-solid fa-envelope"></i> madhumithad39@gmail.com</li>
+<li><i class="fa-solid fa-phone"></i> +91 8807878508</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NovaStore | Designed & Developed by Madhumitha D.</span>
+      <div class="payments">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div id="toast-container"></div>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script>
+  renderCategoryCards("category-grid");
+  renderProductGrid(PRODUCTS.slice(0, 8), "featured-products-grid");
+  renderProductGrid([...PRODUCTS].sort((a,b) => b.rating - a.rating).slice(0, 4), "top-rated-grid");
+  initTypingEffect("hero-typing", ["Shop the future.", "Built to last.", "Designed for you."]);
+</script>
+</body>
+</html>
